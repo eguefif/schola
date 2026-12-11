@@ -18,6 +18,11 @@ defmodule PhxScholaWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+
+    live "/students", StudentLive.Index, :index
+    live "/students/new", StudentLive.Form, :new
+    live "/students/:id", StudentLive.Show, :show
+    live "/students/:id/edit", StudentLive.Form, :edit
   end
 
   # Other scopes may use custom stacks.
