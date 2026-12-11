@@ -8,10 +8,9 @@ defmodule PhxSchola.DataCase do
 
   Finally, if the test case interacts with the database,
   we enable the SQL sandbox, so changes done to the database
-  are reverted at the end of every test. If you are using
-  PostgreSQL, you can even run database tests asynchronously
-  by setting `use PhxSchola.DataCase, async: true`, although
-  this option is not recommended for other databases.
+  are reverted at the end of every test. SQLite does not
+  support concurrent writes well, so avoid `async: true`
+  for database tests.
   """
 
   use ExUnit.CaseTemplate
